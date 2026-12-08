@@ -1,5 +1,15 @@
 Revision history for Hyperman
 
+0.73	2026-12-06
+        - TEST: t/27 hands over a connection once the server has answered a ping on it, and skips the growth check where ps prints no resident size (Haiku).
+        - TEST: t/14 knows a respawned worker by its own start, and asks it for an answer once no original worker is left.
+
+0.72	2026-12-06
+        - TEST: t/65 asks has_compression before it expects a gzip ETag, as t/31 and t/56 do.
+
+0.71	2026-11-18
+        - Fix memory leaks relating to a request with a body not being freed from the workers event loop.
+
 0.70	2026-11-13
         - $writer->close(\@trailers) sends trailer fields after a body: always on HTTP/2, on a chunked HTTP/1.1 body when the request's TE lists trailers, and HTTP/3 croaks.
         - ABI v10 adds stream_close_trailers, the same ending for a C producer.
